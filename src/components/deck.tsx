@@ -89,7 +89,9 @@ export function Deck() {
     let startY = 0;
     let swiping = false;
     // A second finger, or a zoomed-in page, is left to the browser.
-    const free = (e: TouchEvent) => blocked() || e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.05;
+    // Zoomed means less than the page's width is on screen; phones start below scale 1 (see layout.tsx).
+    const zoomed = () => (window.visualViewport?.width ?? Infinity) < document.documentElement.clientWidth * 0.95;
+    const free = (e: TouchEvent) => blocked() || e.touches.length > 1 || zoomed();
     const onTouchStart = (e: TouchEvent) => {
       swiping = !free(e);
       startX = e.touches[0].clientX;
@@ -102,7 +104,7 @@ export function Deck() {
       }
       if (e.cancelable) e.preventDefault();
       const up = startY - e.touches[0].clientY;
-      if (!swiping || moving || Math.abs(up) < SWIPE || Math.abs(up) < Math.abs(startX - e.touches[0].clientX)) return;
+      if (!swiping || moving || Math.abs(up) < SWIPE * Math.max(window.innerWidth / window.screen.width, 1) || Math.abs(up) < Math.abs(startX - e.touches[0].clientX)) return;
       swiping = false; // one turn per swipe
       turn(up > 0 ? 1 : -1, TOUCH_DURATION);
     };

@@ -5,6 +5,7 @@
 
 export const links = {
   github: "https://github.com/xprgroupcorporation/MASFramework",
+  releases: "https://github.com/xprgroupcorporation/MASFramework/releases/latest",
   discord: "https://discord.gg/YqbkxwRKgW",
   handbook: "https://canva.link/y5f98pi02r9isz0",
   xpr: "https://xpr.xprgroupcorporation.workers.dev",
@@ -34,7 +35,9 @@ const en = {
   switchTo: "EN / ไทย: เปลี่ยนเป็นภาษาไทย",
   gauge: "Page progress",
   newTab: "opens in a new tab",
-  nav: ["Home", "For you", "Start", "Inside", "Research", "Games", "Versions", "Tools", "Links"],
+  back: "Back to MAS",
+  levels: ["Modular", "Scalable", "MAS"],
+  nav: ["Home", "For you", "Inside", "Start", "Research", "Games", "Versions", "Tools", "Links"],
   hero: {
     label: "Free Roblox framework",
     line: "Got a game idea? Skip the setup.",
@@ -56,11 +59,12 @@ const en = {
   start: {
     title: "Empty place to playing",
     steps: [
-      { name: "Download", text: "From GitHub Releases, get both files." },
+      { name: "Download", text: "Get the framework (.rbxm) and the plugin (.rbxmx)." },
       { name: "Add plugin", text: "Plugins Folder, drop the .rbxmx in, restart Studio." },
-      { name: "Set up", text: "Open the plugin, Install tab, press Dev." },
-      { name: "Play", text: "That line in Output means it works." },
+      { name: "Add MAS", text: "Drag the .rbxm into your place. It lands in Workspace." },
+      { name: "Install and play", text: "Open MAS Tool Lite, press Package Framework, then Play." },
     ],
+    releases: "GitHub Releases",
   },
   inside: {
     title: "Already done for you",
@@ -145,7 +149,7 @@ const en = {
     join: "Get launch news",
     shotAlt: "MAS Framework Tool Lite, the Studio plugin",
   },
-  resources: { title: "Join MAS.", sub: "Read it, try it, talk to us.", join: "Join us", learn: "Learn", official: "Official", handbook: "Handbook", research: "Research", quick: "Quick Start" },
+  resources: { title: "Join MAS.", sub: "Read it, try it, talk to us.", join: "Join us", learn: "Learn", official: "Official", handbook: "Handbook", research: "Research" },
   closing: ["Build modular.", "Build scalable.", "Build with MAS."],
   footer: { note: "Early startup from Thailand" },
 };
@@ -159,7 +163,9 @@ const th: Copy = {
   switchTo: "EN / ไทย: switch to English",
   gauge: "ความคืบหน้าของหน้า",
   newTab: "เปิดในแท็บใหม่",
-  nav: ["หน้าแรก", "เหมาะกับใคร", "เริ่ม", "มีอะไร", "งานวิจัย", "เกม", "เวอร์ชัน", "เครื่องมือ", "ลิงก์"],
+  back: "กลับไปหน้า MAS",
+  levels: ["แยกส่วน", "ขยายได้", "MAS"],
+  nav: ["หน้าแรก", "เหมาะกับใคร", "มีอะไร", "เริ่ม", "งานวิจัย", "เกม", "เวอร์ชัน", "เครื่องมือ", "ลิงก์"],
   hero: {
     label: "เฟรมเวิร์ก Roblox ใช้ฟรี",
     line: "มีไอเดียเกม? ข้ามงานตั้งระบบไปเลย",
@@ -181,11 +187,12 @@ const th: Copy = {
   start: {
     title: "จาก place เปล่า สู่กดเล่น",
     steps: [
-      { name: "ดาวน์โหลด", text: "โหลดทั้งสองไฟล์จาก GitHub Releases" },
+      { name: "ดาวน์โหลด", text: "โหลดตัว framework (.rbxm) และปลั๊กอิน (.rbxmx)" },
       { name: "ใส่ปลั๊กอิน", text: "เปิด Plugins Folder วางไฟล์ .rbxmx แล้วเปิด Studio ใหม่" },
-      { name: "ตั้งค่า", text: "เปิดปลั๊กอิน แท็บ Install กด Dev" },
-      { name: "เล่น", text: "ขึ้นบรรทัดนี้ใน Output คือใช้ได้แล้ว" },
+      { name: "ใส่ MAS", text: "ลากไฟล์ .rbxm เข้า place ของคุณ มันจะอยู่ใน Workspace" },
+      { name: "ติดตั้งแล้วเล่น", text: "เปิด MAS Tool Lite กด Package Framework แล้วกด Play" },
     ],
+    releases: "GitHub Releases",
   },
   inside: {
     title: "ทำไว้ให้แล้ว",
@@ -270,11 +277,11 @@ const th: Copy = {
     join: "รอข่าวเปิดตัว",
     shotAlt: "MAS Framework Tool Lite ปลั๊กอินสำหรับ Studio",
   },
-  resources: { title: "มาใช้ MAS กัน", sub: "อ่าน ลอง แล้วคุยกับเรา", join: "เข้าร่วม", learn: "เรียนรู้", official: "ทางการ", handbook: "คู่มือ", research: "งานวิจัย", quick: "เริ่มแบบเร็ว" },
+  resources: { title: "มาใช้ MAS กัน", sub: "อ่าน ลอง แล้วคุยกับเรา", join: "เข้าร่วม", learn: "เรียนรู้", official: "ทางการ", handbook: "คู่มือ", research: "งานวิจัย" },
   closing: ["สร้างแบบโมดูล", "ขยายได้", "สร้างด้วย MAS"],
   footer: { note: "สตาร์ตอัปช่วงเริ่มต้นจากประเทศไทย" },
 };
 
 export const copy = { en, th };
 export type Lang = keyof typeof copy;
-export const sections = ["top", "why", "start", "inside", "research", "built", "history", "tools", "resources"] as const;
+export const sections = ["top", "why", "inside", "start", "research", "built", "history", "tools", "resources"] as const;

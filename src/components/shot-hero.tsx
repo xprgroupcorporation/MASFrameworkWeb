@@ -314,13 +314,13 @@ export function ShotHero() {
       }
     };
     const onStart = (e: MouseEvent) => {
-      if (!(e.target as Element).closest('a[href="#start"]')) return;
+      if (!(e.target as Element).closest('a[href="#why"]')) return;
       e.preventDefault();
       run = animate(p, 1, {
         duration: PLAY,
         ease: "linear",
         onComplete: () => {
-          after = setTimeout(() => document.getElementById("start")?.scrollIntoView({ behavior: "smooth" }), 600);
+          after = setTimeout(() => window.scrollTo({ top: document.getElementById("why")?.offsetTop ?? 0, behavior: "smooth" }), 600);
         },
       });
     };
@@ -376,7 +376,7 @@ export function ShotHero() {
         </div>
 
         <m.div style={{ opacity: textOpacity, visibility: textEvents }} className="relative z-10 h-full">
-          <div className="screen hero-gate flex h-full flex-col justify-start !py-16 lg:justify-center">
+          <div className="screen hero-gate flex h-full flex-col justify-start !py-16 lg:justify-center phone:!pt-28">
             <div className="max-w-xl">
               <div id="hero-logo" className="relative mb-4 aspect-[651/553] w-16 sm:w-24 lg:mb-8 lg:w-28">
                 <MasLogo alt="MAS Framework logo" />
@@ -392,7 +392,7 @@ export function ShotHero() {
               <p className="asm asm-right mt-3 font-display text-lg text-lilac sm:text-2xl">{t.hero.line}</p>
               <p className="asm asm-up mt-2 max-w-md text-sm text-bone sm:text-lg">{t.hero.sub}</p>
               <div className="asm asm-up mt-5 flex flex-wrap gap-3">
-                <Button href="#start" variant="gold">
+                <Button href="#why" variant="gold">
                   {t.hero.start}
                 </Button>
                 <Button href={links.github}>{t.hero.release}</Button>

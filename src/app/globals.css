@@ -231,3 +231,40 @@ main > section > .screen { min-height: 0; }
 
 /* Entrances slide in from the sides; never let them widen the page. */
 main { overflow-x: clip; }
+
+/* The travelling sigil: each line group on its own sheet, so they open apart in flight. */
+[data-travel] .sheet svg g { animation: none; }
+[data-travel] .sheet g.sig-layer { transform: none; }
+.sheet svg > * { display: none; }
+.sheet-rim svg > .sig-rim, .sheet-axes svg > path, .sheet-outer svg > .sig-outer,
+.sheet-mid svg > .sig-mid, .sheet-inner svg > .sig-inner, .sheet-lotus svg > .sig-lotus { display: inline; }
+.sheet-rim { transform: scale(calc(1 + var(--burst, 0) * 0.28)) rotate(calc(var(--burst, 0) * -60deg)); }
+.sheet-lotus { transform: scale(calc(1 + var(--burst, 0) * 0.5)) rotate(calc(var(--burst, 0) * 90deg)); }
+.sheet-outer { transform: scale(calc(1 + var(--burst, 0) * 0.12)) rotate(calc(var(--burst, 0) * 45deg)); }
+.sheet-mid { transform: scale(calc(1 - var(--burst, 0) * 0.18)) rotate(calc(var(--burst, 0) * -90deg)); }
+.sheet-inner { transform: scale(calc(1 - var(--burst, 0) * 0.45)) rotate(calc(var(--burst, 0) * 135deg)); }
+.sheet-lotus .sheet-turn { animation: spin 160s linear infinite; }
+.sheet-rim .sheet-turn { animation: spin 200s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) { .sheet-turn { animation: none !important; } }
+
+/* Research bars: light running along each one, its star twinkling. */
+.bar-light { left: 0; transform: translateX(-100%); animation: bar-light 2.6s ease-in-out infinite; }
+@keyframes bar-light { 60%, 100% { transform: translateX(300%); } }
+.bar-star { animation: bar-star 1.8s ease-in-out infinite; }
+@keyframes bar-star { 50% { transform: scale(0.65) rotate(45deg); opacity: 0.75; } }
+@media (prefers-reduced-motion: reduce) { .bar-light { display: none; } .bar-star { animation: none; } }
+
+/*
+ * Upright phones (layout.tsx): the page is 640px wide, scaled to the screen.
+ * Type is a step larger so it stays readable, and every slide is one screen.
+ */
+html.phone { font-size: 19px; }
+html.phone .screen { padding: 5.25rem 2rem 4.75rem; }
+html.phone main > section { min-height: 100svh; }
+/* Phones are slow at redrawing line art: the running details stay still, and the big layers move instead. */
+html.phone .station-turn,
+html.phone .line-march,
+html.phone .animate-spin-slow,
+html.phone .animate-spin-rev { animation: none; }
+html.phone svg,
+html.phone svg g { filter: none !important; }

@@ -1,58 +1,120 @@
 "use client";
 
-import { m } from "framer-motion";
-import { useEffect, useState } from "react";
+import { type MotionStyle, m, useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
+import { useCallback, useEffect, useRef } from "react";
+import { FormulaSvg } from "./formula";
+import { useCaps } from "./providers";
+import { Cog, Dial, Hud, Orrery, Star, Steps, Twin } from "./sigils";
 
-/** Where the sigil rests on each slide: sideways and down in viewport units, size, turn, strength. */
+/** Where the sigil rests on each slide: sideways (vw), down (vh), size, turn, strength. */
 const AT: Record<string, [number, number, number, number, number]> = {
-  top: [0, 0, 0.6, 0, 0],
-  why: [34, -6, 0.9, 45, 0.7],
-  start: [-36, 10, 1, 135, 0.7],
-  inside: [28, 0, 1.15, 225, 0.6],
-  research: [-30, -12, 0.85, 300, 0.6],
-  built: [8, 6, 1.3, 405, 0.5],
-  history: [32, 4, 1, 495, 0.55],
-  tools: [-34, -4, 1.05, 585, 0.7],
-  resources: [-22, 2, 1.1, 675, 0.8],
-  end: [0, -4, 1.15, 720, 0.8],
+  top: [0, 0, 1, 0, 0],
+  why: [-22, 0, 0.62, 90, 0.4],
+  inside: [0, 6, 1, 180, 0.22],
+  start: [-30, 4, 0.9, 270, 0.4],
+  research: [-30, -6, 0.75, 360, 0.36],
+  built: [4, 6, 0.78, 360, 0.34],
+  history: [30, 2, 0.85, 450, 0.36],
+  tools: [-26, 4, 0.95, 540, 0.36],
+  resources: [-22, 4, 0.95, 630, 0.46],
 };
 
-/** One sigil behind the whole page that glides and turns to its next place, as on the XPR site. */
+/** Each slide has its own design; the sigil changes shape in flight. */
+const DESIGN: Record<string, number> = { top: 0, why: 0, inside: 1, start: 2, research: 3, built: 4, history: 5, tools: 6, resources: 7 };
+const SHAPES = [Hud, Steps, Dial, Twin, Orrery, Cog, Star];
+const PARTS = ["rim", "axes", "outer", "mid", "inner", "lotus"] as const;
+
+type Key = { at: number; pose: (typeof AT)[string]; design: number };
+
+/**
+ * One sigil behind the whole page, as on the XPR site. It follows the scroll:
+ * between two slides it flies to its next place, opens into layers and locks shut.
+ */
 export function SlideSigil() {
-  const [slide, setSlide] = useState("top");
+  const { reduced } = useCaps();
+  const { scrollY } = useScroll();
+  const keys = useRef<Key[]>([]);
+  const layers = useRef<(HTMLDivElement | null)[]>([]);
+  const x = useMotionValue("0vw");
+  const y = useMotionValue("0vh");
+  const scale = useMotionValue(1);
+  const rotate = useMotionValue(0);
+  const opacity = useMotionValue(0);
+  const burst = useMotionValue(0);
+
+  const apply = useCallback(
+    (top: number) => {
+      const k = keys.current;
+      if (k.length < 2) return;
+      let i = 0;
+      while (i < k.length - 2 && top > k[i + 1].at) i++;
+      const a = k[i];
+      const b = k[i + 1];
+      const t = b.at === a.at ? 0 : Math.min(Math.max((top - a.at) / (b.at - a.at), 0), 1);
+      const mix = (n: number) => a.pose[n] + (b.pose[n] - a.pose[n]) * t;
+      const open = reduced ? 0 : Math.sin(Math.PI * t);
+      x.set(`${mix(0)}vw`);
+      y.set(`${mix(1)}vh`);
+      scale.set(mix(2));
+      rotate.set(reduced ? 0 : mix(3));
+      burst.set(open);
+      opacity.set(mix(4) + open * 0.45);
+      // The old shape shrinks and twists away while the next one closes in around it.
+      const next = reduced ? Math.round(t) : t;
+      layers.current.forEach((el, n) => {
+        if (!el) return;
+        const leaving = n === a.design;
+        const coming = n === b.design;
+        const w = a.design === b.design ? (leaving ? 1 : 0) : leaving ? 1 - next : coming ? next : 0;
+        el.style.opacity = String(w);
+        el.style.visibility = w > 0.01 ? "visible" : "hidden";
+        el.style.transform =
+          reduced || a.design === b.design || w === 0
+            ? ""
+            : `scale(${leaving ? 1 - next * 0.6 : 1.8 - next * 0.8}) rotate(${leaving ? next * 120 : (next - 1) * 120}deg)`;
+      });
+    },
+    [reduced, x, y, scale, rotate, opacity, burst],
+  );
 
   useEffect(() => {
-    const sections = [...document.querySelectorAll<HTMLElement>("main > section")];
-    const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setSlide(e.target.id || "end")),
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    sections.forEach((s) => seen.observe(s));
-    return () => seen.disconnect();
-  }, []);
+    const measure = () => {
+      keys.current = [...document.querySelectorAll<HTMLElement>("main > section")].map((s) => ({
+        at: s.offsetTop,
+        pose: AT[s.id] ?? AT.resources,
+        design: DESIGN[s.id] ?? 0,
+      }));
+      apply(window.scrollY);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [apply]);
 
-  const [x, y, scale, rotate, opacity] = AT[slide] ?? AT.end;
+  useMotionValueEvent(scrollY, "change", apply);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
-      <m.div
-        className="h-[96vh] w-[96vh] shrink-0"
-        initial={false}
-        animate={{ x: `${x}vw`, y: `${y}vh`, scale, rotate, opacity }}
-        transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-      >
-        <svg viewBox="0 0 600 600" className="h-full w-full" fill="none">
-          <g className="station-turn" stroke="#d4af5a" strokeOpacity="0.35">
-            <circle cx="300" cy="300" r="290" strokeWidth="6" strokeDasharray="1.5 14" />
-            <circle cx="300" cy="300" r="268" />
-            <path d="M300 32L568 300L300 568L32 300Z" />
-          </g>
-          <g className="station-turn station-back" stroke="#a85cff" strokeOpacity="0.45">
-            <circle cx="300" cy="300" r="196" strokeWidth="3" strokeDasharray="2 12" />
-            <path d="M300 110L490 300L300 490L110 300Z" />
-            <circle cx="300" cy="300" r="118" strokeDasharray="42 20" />
-          </g>
-        </svg>
+    <div data-travel aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
+      <m.div style={{ x, y, scale, rotate, opacity, "--burst": burst } as MotionStyle} className="relative aspect-square w-[min(130vw,125vh)] shrink-0">
+        <div ref={(el) => void (layers.current[0] = el)} className="absolute inset-0">
+          {PARTS.map((part) => (
+            <div key={part} className={`sheet sheet-${part} absolute inset-0`}>
+              <div className="sheet-turn h-full w-full">
+                <FormulaSvg prefix={`travel-${part}`} logo={false} className="h-auto w-full" />
+              </div>
+            </div>
+          ))}
+        </div>
+        {SHAPES.map((Shape, i) => (
+          <div key={i} ref={(el) => void (layers.current[i + 1] = el)} className="invisible absolute inset-0">
+            <Shape />
+          </div>
+        ))}
       </m.div>
     </div>
   );

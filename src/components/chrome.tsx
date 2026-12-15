@@ -5,7 +5,7 @@ import { links, sections } from "@/content";
 import { useLang } from "./providers";
 
 /** XPR layout: brand mark top left, section list bottom left. Plus language and GitHub. */
-export function Header({ home = "" }: { home?: string }) {
+export function Header({ home = "", back = false }: { home?: string; back?: boolean }) {
   const { lang, t, toggle } = useLang();
   const [active, setActive] = useState<string>("top");
 
@@ -25,7 +25,7 @@ export function Header({ home = "" }: { home?: string }) {
   }, []);
 
   const box =
-    "inline-flex min-h-10 items-center border border-line bg-ink/90 px-3 font-body text-xs uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-gold-hi";
+    "inline-flex min-h-10 phone:min-h-12 items-center border border-line bg-ink/90 px-3 font-body text-xs uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-gold-hi";
 
   return (
     <header className="asm asm-up">
@@ -49,6 +49,12 @@ export function Header({ home = "" }: { home?: string }) {
         </a>
       </div>
 
+      {back ? (
+        <a href={home} className={`${box} fixed bottom-4 left-4 z-50 gap-2 text-bone`}>
+          <span aria-hidden="true">←</span>
+          {t.back}
+        </a>
+      ) : (
       <nav aria-label="Primary" className="fixed bottom-4 left-4 z-50 hidden lg:block">
         <ul className="border-l border-line">
           {sections.map((id, i) => (
@@ -68,6 +74,7 @@ export function Header({ home = "" }: { home?: string }) {
           ))}
         </ul>
       </nav>
+      )}
     </header>
   );
 }
@@ -75,7 +82,7 @@ export function Header({ home = "" }: { home?: string }) {
 export function Footer({ home = "" }: { home?: string }) {
   const { t } = useLang();
   return (
-    <footer className="border-t border-line px-4 pb-20 pt-4 text-center font-body text-xs tracking-wider text-mute sm:pb-6">
+    <footer className="border-t border-line px-4 pb-20 pt-4 text-center font-body text-xs tracking-wider text-mute sm:pb-6 phone:pb-20">
       <nav aria-label="Footer">
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 uppercase tracking-[0.2em]">
           {sections.map((id, i) => (

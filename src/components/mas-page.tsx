@@ -5,6 +5,7 @@ import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { links } from "@/content";
 import { Footer, Header } from "./chrome";
+import { Gauge } from "./gauge";
 import { Deck } from "./deck";
 import { Intro } from "./intro";
 import { SlideSigil } from "./slide-sigil";
@@ -35,18 +36,18 @@ function Content() {
       <Deck />
       <Cursor />
       <Header />
+      <Gauge />
       <SlideSigil />
       <main className="relative z-[1]">
         <ShotHero />
         <Why />
-        <Start />
         <Inside />
+        <Start />
         <Research />
         <Built />
         <History />
         <Tools />
         <Resources />
-        <Closing />
       </main>
     </>
   );
@@ -121,7 +122,7 @@ function Why() {
               </g>
             </svg>
             <m.div key={at} className="relative w-full" initial={{ opacity: 0, scale: 0.6, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.35 }}>
-              <Pedestal src={`/mas/items/${ROLES[at]}.webp`} className="h-[clamp(12rem,33svh,20rem)] [&>img]:h-full [&>img]:max-w-[90%]" />
+              <Pedestal src={`/mas/items/${ROLES[at]}.webp`} className="h-[clamp(12rem,33svh,20rem)] phone:h-[20svh] [&>img]:h-full [&>img]:max-w-[90%]" />
             </m.div>
           </Rise>
           <ul className="flex flex-col justify-center gap-3">
@@ -177,10 +178,9 @@ function Pedestal({ src, className }: { src: string; className: string }) {
   );
 }
 
-const KEY = "border border-b-4 border-line bg-panel px-3 py-2 font-mono text-sm text-bone";
 const FILE = "w-44 border border-line bg-panel px-3 py-2 text-left font-mono text-sm text-bone";
 
-/** One picture per step, following the handbook's GitHub download and plugin guides. */
+/** One picture per step, following the GitHub release and the plugin's own Install screen. */
 function StepArt({ i }: { i: number }) {
   if (i === 0)
     return (
@@ -204,23 +204,18 @@ function StepArt({ i }: { i: number }) {
     );
   if (i === 2)
     return (
-      <>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/mas/plugin.webp" alt="" loading="lazy" className="h-16 w-auto border border-line" />
-        <div className="mt-2 flex items-center gap-2 text-gold">
-          <kbd className={KEY}>Right Alt</kbd>+<kbd className={KEY}>,</kbd>
-        </div>
-        <span className="mt-2 border-2 border-violet bg-violet/20 px-6 py-1 font-display text-lg text-bone">Dev</span>
-      </>
+      <div className="w-44 border border-line bg-panel text-left font-mono text-sm text-bone">
+        <p className="border-b border-line px-3 py-2 text-gold">Explorer</p>
+        <p className="px-3 py-2">▾ Workspace</p>
+        <p className="border-l-2 border-gold bg-gold/15 py-2 pl-7 pr-3 text-gold-hi">MAS_Framework</p>
+      </div>
     );
   return (
     <>
-      <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gold text-ink">
-        <svg viewBox="0 0 24 24" className="h-9 w-9 fill-current">
-          <path d="M7 4l13 8-13 8Z" />
-        </svg>
-      </span>
-      <p className="mt-4 border border-line bg-ink px-3 py-2 font-mono text-xs text-[#7ee08a]">MAS Server Setup Completed</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mas/plugin.webp" alt="" loading="lazy" className="h-14 w-auto border border-line" />
+      <span className="mt-2 border-2 border-violet bg-violet/20 px-2 py-1 font-mono text-[11px] text-bone">Package Framework (All Assets)</span>
+      <p className="mt-2 border border-line bg-ink px-2 py-1 font-mono text-[11px] text-[#7ee08a]">MAS Server Setup Completed</p>
     </>
   );
 }
@@ -230,11 +225,11 @@ function Start() {
   return (
     <section data-art="nh-town" id="start" aria-labelledby="start-title" className="screen">
       <Head id="start-title" kick={t.kick.start} title={t.start.title} />
-      <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start lg:pb-2">
+      <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {t.start.steps.map((s, n) => (
           <m.li
             key={n}
-            className={`plate relative flex flex-col items-center overflow-hidden p-4 text-center ${["lg:mt-[4.5rem]", "lg:mt-12", "lg:mt-6", ""][n]} ${n === 3 ? "border border-gold shadow-[0_0_50px_rgba(212,175,90,0.3)]" : ""}`}
+            className={`plate relative flex flex-col items-center overflow-hidden p-4 text-center ${n === 3 ? "border border-gold shadow-[0_0_50px_rgba(212,175,90,0.3)]" : ""}`}
             initial={{ opacity: 0, y: 90 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ amount: 0.3 }}
@@ -257,6 +252,12 @@ function Start() {
               <span className="text-gold">{n + 1}</span> {s.name}
             </h3>
             <p className="mt-1 text-base text-bone/80">{s.text}</p>
+            {n === 0 ? (
+              <a href={links.releases} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center gap-2 border border-gold px-3 font-body text-xs uppercase tracking-[0.2em] text-gold-hi transition-colors hover:bg-gold hover:text-ink">
+                {t.start.releases} <span aria-hidden="true">↗</span>
+                <span className="sr-only"> ({t.newTab})</span>
+              </a>
+            ) : null}
           </m.li>
         ))}
       </ol>
@@ -264,7 +265,7 @@ function Start() {
   );
 }
 
-/** What each card is made of: real service and module names. Order matches `inside.items`. */
+/** What each card is made of: a Roblox model and real service and module names. Order matches `inside.items`. */
 const PARTS = [
   { img: "/mas/shooter.webp", parts: ["GlobalCharacterControl", "Animate"] },
   { img: "/mas/target.webp", parts: ["CameraController", "FirstPerson", "Speedlines", "WalkingSound"] },
@@ -277,29 +278,56 @@ const PARTS = [
   { img: "/mas/items/idea.webp", parts: ["PathService", "CamShake", "CollisionGroups", "SunFlare"] },
 ];
 
-/** Where node `i` of nine sits on the ring, in percent. */
-const spot = (i: number) => {
-  const a = (i / 9) * Math.PI * 2 - Math.PI / 2;
-  return { left: `${50 + Math.cos(a) * 41}%`, top: `${50 + Math.sin(a) * 41}%` };
-};
+/** Row height, in percent, of the eight side cards. */
+const ROW = [12.5, 37.5, 62.5, 87.5];
 
-/** A map of what you get, like XPR's segment map: the ring tours itself until you pick one. */
+/** A lit MAS core with a wire to every system it gives you. */
 function Inside() {
   const { t } = useLang();
   const { reduced } = useCaps();
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
-  const item = t.inside.items[at];
 
   useEffect(() => {
     if (held || reduced) return;
-    const id = setInterval(() => setAt((i) => (i + 1) % PARTS.length), 2600);
+    const id = setInterval(() => setAt((i) => (i + 1) % PARTS.length), 2200);
     return () => clearInterval(id);
   }, [held, reduced]);
 
-  const pick = (i: number) => {
-    setHeld(true);
-    setAt(i);
+  const card = (i: number) => {
+    const on = i === at;
+    const item = t.inside.items[i];
+    const side = i < 4 ? -1 : i < 8 ? 1 : 0;
+    return (
+      <m.li
+        key={item.name}
+        className="min-h-0"
+        initial={{ opacity: 0, x: side * 120, y: side ? 0 : 60 }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        viewport={{ amount: 0.3 }}
+        transition={{ duration: 0.5, delay: 0.25 + (i % 4) * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+      >
+        <button
+          type="button"
+          onClick={() => { setHeld(true); setAt(i); }}
+          onMouseEnter={() => { setHeld(true); setAt(i); }}
+          onFocus={() => { setHeld(true); setAt(i); }}
+          aria-pressed={on}
+          className={`flex h-full w-full items-center gap-3 border px-3 py-2 text-left phone:gap-2 phone:px-2 transition-[background-color,border-color,box-shadow,transform] duration-300 ${side < 0 ? "lg:flex-row-reverse lg:text-right" : ""} ${
+            on ? "scale-[1.03] border-gold-hi bg-[#241238] shadow-[0_0_34px_rgba(168,92,255,0.6)]" : "border-gold/25 bg-[#0b0910]"
+          }`}
+        >
+          <span aria-hidden="true" className={`relative h-16 w-16 shrink-0 phone:h-12 phone:w-12 transition-colors [clip-path:polygon(25%_4%,75%_4%,100%_50%,75%_96%,25%_96%,0_50%)] ${on ? "bg-gold" : "bg-violet/25"}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={PARTS[i].img} alt="" loading="lazy" className={`absolute left-[14%] top-[12%] h-[76%] w-[72%] object-contain transition-transform duration-300 ${on ? "scale-110" : ""}`} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className={`block font-display text-lg leading-tight phone:text-base ${on ? "text-gold-hi" : "text-bone"}`}>{item.name}</span>
+            <span className="block text-[13px] leading-snug text-bone/75 phone:text-[14px]">{item.text}</span>
+          </span>
+        </button>
+      </m.li>
+    );
   };
 
   return (
@@ -308,73 +336,64 @@ function Inside() {
         <Head id="inside-title" kick={t.kick.inside} title={t.inside.title} />
         <p className="mt-1 text-sm text-gold">{t.inside.note}</p>
 
-        <div className="mt-4 grid items-center gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <m.div
-            className="relative mx-auto aspect-square w-full max-w-[min(100%,58svh)]"
-            initial={{ opacity: 0, scale: 1.25, rotate: -35 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ amount: 0.3 }}
-            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" fill="none">
-              <g className="station-turn">
-                <circle cx="200" cy="200" r="164" stroke="#d4af5a" strokeOpacity="0.6" />
-                <circle cx="200" cy="200" r="190" stroke="#d4af5a" strokeOpacity="0.35" strokeWidth="5" strokeDasharray="1.5 12" />
-              </g>
-              <g className="station-turn station-back">
-                <path d="M200 84L316 200L200 316L84 200Z" stroke="#a85cff" strokeOpacity="0.7" />
-                <circle cx="200" cy="200" r="82" stroke="#d8bfff" strokeOpacity="0.5" strokeDasharray="30 14" />
-              </g>
-              <path
-                className="line-march"
-                d={`M200 200L${200 + Math.cos((at / 9) * Math.PI * 2 - Math.PI / 2) * 164} ${200 + Math.sin((at / 9) * Math.PI * 2 - Math.PI / 2) * 164}`}
-                stroke="#f0d58a"
-                strokeWidth="3"
-                strokeDasharray="10 6"
-              />
-              <circle cx="200" cy="200" r="56" fill="#07060a" stroke="#d4af5a" strokeWidth="2" />
-            </svg>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/mas-logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[17%] -translate-x-1/2 -translate-y-1/2" />
-            {PARTS.map((part, i) => (
-              <div key={part.img} style={spot(i)} className="absolute flex w-[17%] -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-                <button
-                  type="button"
-                  onClick={() => pick(i)}
-                  onMouseEnter={() => pick(i)}
-                  onFocus={() => pick(i)}
-                  aria-pressed={at === i}
-                  aria-label={t.inside.items[i].name}
-                  className={`relative flex aspect-square w-full items-center justify-center transition-transform duration-200 [clip-path:polygon(25%_6%,75%_6%,100%_50%,75%_94%,25%_94%,0_50%)] ${
-                    at === i ? "scale-110 bg-gold" : "bg-[#1a1426] hover:bg-violet/60"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={part.img} alt="" loading="lazy" className="absolute left-[19%] top-[19%] h-[62%] w-[62%] object-contain" />
-                </button>
-                <span aria-hidden="true" className={`absolute top-full whitespace-nowrap bg-ink/80 px-1 font-body text-[11px] ${at === i ? "text-gold-hi" : "text-bone"}`}>
-                  {t.inside.items[i].name}
-                </span>
-              </div>
-            ))}
-          </m.div>
+        <div className="relative mt-3 grid gap-3 lg:grid-cols-[1fr_17rem_1fr] lg:gap-x-10 phone:grid-cols-2">
+          {/* wires: they run under the cards, so only the gap to the core shows */}
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" fill="none">
+            {PARTS.slice(0, 8).map((_, i) => {
+              const x = i < 4 ? 30 : 70;
+              const y = ROW[i % 4];
+              const on = i === at;
+              return (
+                <path
+                  key={i}
+                  d={`M50 50C${(50 + x) / 2} 50 ${(50 + x) / 2} ${y} ${x} ${y}`}
+                  className={on ? "line-march" : undefined}
+                  stroke={on ? "#f0d58a" : "#a85cff"}
+                  strokeOpacity={on ? 1 : 0.45}
+                  strokeWidth={on ? 3 : 1.5}
+                  strokeDasharray={on ? "10 4" : undefined}
+                  vectorEffect="non-scaling-stroke"
+                />
+              );
+            })}
+          </svg>
 
-          <Rise x={70} d={0.3}>
-          <div aria-live={held ? "polite" : "off"} className="plate min-h-[19rem] p-6">
-            <m.div key={at} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
-              <Pedestal src={PARTS[at].img} className="mx-auto h-32 max-w-60" />
-              <h3 className="mt-3 font-display text-3xl uppercase text-bone">{item.name}</h3>
-              <p className="mt-1 text-lg text-bone/85">{item.text}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {PARTS[at].parts.map((p) => (
-                  <li key={p} className="border border-gold/50 px-2 py-1 font-mono text-xs text-gold-hi">
-                    {p}
-                  </li>
-                ))}
-              </ul>
+          <ul className="relative grid auto-rows-fr gap-2.5">{[0, 1, 2, 3].map(card)}</ul>
+
+          <div className="relative order-first flex flex-col items-center justify-center gap-2 lg:order-none phone:col-span-2 phone:flex-row phone:flex-wrap">
+            <m.div
+              className="relative aspect-square w-40 lg:w-52 phone:w-32"
+              initial={{ opacity: 0, scale: 0.4, rotate: -120 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <span aria-hidden="true" className="core-glow absolute inset-6 rounded-full" style={{ background: "radial-gradient(closest-side, rgba(168,92,255,0.75), transparent)" }} />
+              <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" fill="none">
+                <g className="station-turn">
+                  <circle cx="100" cy="100" r="94" stroke="#d4af5a" strokeOpacity="0.8" strokeWidth="4" strokeDasharray="1.5 9" />
+                  <path d="M100 14L186 100L100 186L14 100Z" stroke="#d4af5a" />
+                </g>
+                <g className="station-turn station-back">
+                  <circle cx="100" cy="100" r="68" stroke="#d8bfff" strokeDasharray="30 12" />
+                  <path d="M52 52H148V148H52Z" stroke="#a85cff" />
+                </g>
+                <circle cx="100" cy="100" r="44" fill="#07060a" stroke="#f0d58a" strokeWidth="2" />
+              </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/mas-logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2" />
             </m.div>
+            <ul key={at} aria-live={held ? "polite" : "off"} className="flex min-h-[3.5rem] flex-wrap content-start phone:min-h-0 phone:flex-1 phone:content-center justify-center gap-1.5">
+              {PARTS[at].parts.map((x, i) => (
+                <m.li key={x} className="border border-gold/50 bg-ink px-1.5 py-0.5 font-mono text-[11px] text-gold-hi" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+                  {x}
+                </m.li>
+              ))}
+            </ul>
+            <ul className="w-full">{card(8)}</ul>
           </div>
-          </Rise>
+
+          <ul className="relative grid auto-rows-fr gap-2.5">{[4, 5, 6, 7].map(card)}</ul>
         </div>
       </div>
     </section>
@@ -417,7 +436,7 @@ function Research() {
             ].map(([src, label], i) => (
               <figure key={src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={label} loading="lazy" className={`h-[20svh] w-full border object-cover ${i ? "border-violet" : "border-line"}`} />
+                <img src={src} alt={label} loading="lazy" className={`h-[20svh] phone:h-[12svh] w-full border object-cover ${i ? "border-violet" : "border-line"}`} />
                 <figcaption className="mt-1 font-body text-xs uppercase tracking-wider text-bone/80">{label}</figcaption>
               </figure>
             ))}
@@ -464,7 +483,7 @@ function Built() {
   return (
     <section data-art="forest" id="built" aria-labelledby="built-title" className="screen">
       <Head id="built-title" kick={t.kick.built} title={t.built.title} />
-      <div className="mt-2 grid items-center gap-8 lg:grid-cols-[1fr_1.25fr_14rem]">
+      <div className="mt-2 grid items-center gap-8 lg:grid-cols-[1fr_1.25fr_14rem] phone:gap-4">
         <m.div key={game} initial={{ opacity: 0, x: -36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
           <p className="flex items-center gap-3 font-body text-xs uppercase tracking-[0.3em] text-gold">
             <span aria-hidden="true" className="h-px w-8 bg-gold" />
@@ -487,8 +506,8 @@ function Built() {
           </div>
         </m.div>
 
-        <Rise y={60} d={0.15} className="min-w-0 overflow-x-clip">
-          <div className="relative mx-auto h-[clamp(12rem,35svh,22rem)] w-full max-w-md [--stack:clamp(12rem,35svh,22rem)] [perspective:900px]">
+        <Rise y={60} d={0.15} className="min-w-0 overflow-x-clip phone:pt-8">
+          <div className="relative mx-auto h-[clamp(12rem,35svh,22rem)] w-full max-w-md [--stack:clamp(12rem,35svh,22rem)] phone:h-[18svh] phone:[--stack:18svh] [perspective:900px]">
             <span
               aria-hidden="true"
               className="core-glow absolute inset-x-10 inset-y-6 rounded-full"
@@ -560,7 +579,7 @@ function Built() {
                 className={`block w-full border p-2 text-left shadow-[0_10px_26px_rgba(0,0,0,0.7)] ${game === i ? "border-gold-hi bg-[#241238]" : "border-gold/30 bg-panel"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={x.shots[0]} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                <img src={x.shots[0]} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover phone:aspect-[3/1]" />
                 <span className={`block truncate pt-1.5 font-display text-base ${game === i ? "text-gold-hi" : "text-bone"}`}>{x.name}</span>
                 <span className="block font-body text-[11px] uppercase tracking-[0.2em] text-mute">{t.built.games[i].status}</span>
               </button>
@@ -606,7 +625,7 @@ function History() {
   return (
     <section data-art="forest" id="history" aria-labelledby="history-title" className="screen">
       <Head id="history-title" kick={t.kick.history} title={t.history.title} />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-stretch phone:gap-4">
         <ol className="relative flex flex-col justify-between gap-2">
           <m.span
             aria-hidden="true"
@@ -664,7 +683,7 @@ function History() {
           </ul>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mas/history.webp" alt={t.history.proof} loading="lazy" className="mx-auto h-auto w-full border border-line object-contain sm:h-[30svh] sm:w-auto sm:max-w-full" />
+            <img src="/mas/history.webp" alt={t.history.proof} loading="lazy" className="mx-auto h-auto w-full border border-line object-contain sm:h-[30svh] sm:w-auto sm:max-w-full phone:h-[18svh]" />
             <figcaption className="mt-1 text-center font-body text-xs text-bone/80">{t.history.proof}</figcaption>
           </figure>
           </div>
@@ -757,7 +776,6 @@ const ICON = {
   chat: "M4 4h16v12H9l-5 4Z M8 9h8 M8 12h5",
   book: "M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1Z M12 6v13",
   chart: "M4 20V4 M4 20h16 M8 16v-5 M12 16V8 M16 16v-7",
-  play: "M7 4l13 8-13 8Z",
   code: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
 };
 
@@ -788,7 +806,7 @@ function Group({ title, children, d }: { title: string; children: React.ReactNod
         {title}
         <span aria-hidden="true" className="h-px flex-1 bg-line" />
       </h3>
-      <div className="grid gap-3 sm:grid-cols-2">{children}</div>
+      <div className="grid gap-3 sm:grid-cols-2 sm:[&>*:only-child]:col-span-2">{children}</div>
     </Rise>
   );
 }
@@ -797,12 +815,13 @@ function Resources() {
   const { t } = useLang();
   const r = t.resources;
   return (
-    <section data-art="closing" id="resources" aria-labelledby="resources-title" className="screen">
+    <section data-art="closing" id="resources" aria-labelledby="resources-title">
+      <div className="screen w-full flex-1 !pb-4 phone:!pt-24">
       <Head id="resources-title" kick={t.kick.resources} title={r.title} />
       <p className="mt-1 text-mute">{r.sub}</p>
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
         <Rise x={-70} d={0.2}>
-        <div className="relative aspect-video overflow-hidden border border-gold/60 shadow-[0_0_70px_rgba(168,92,255,0.35)]">
+        <div className="relative aspect-video phone:aspect-[2/1] overflow-hidden border border-gold/60 shadow-[0_0_70px_rgba(168,92,255,0.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/mas/forest.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
@@ -816,7 +835,6 @@ function Resources() {
         <div className="grid gap-4">
           <Group title={r.join} d={0.25}>
             <Tile href={links.discord} icon="chat" label="Discord" gold />
-            <Tile href="#start" icon="play" label={r.quick} />
           </Group>
           <Group title={r.learn} d={0.4}>
             <Tile href={links.handbook} icon="book" label={r.handbook} />
@@ -827,28 +845,6 @@ function Resources() {
           </Group>
         </div>
       </div>
-    </section>
-  );
-}
-
-function Closing() {
-  const { t } = useLang();
-  return (
-    <section data-art="closing" className="flex min-h-[100svh] flex-col border-t border-line text-center">
-      <div className="flex flex-1 items-center justify-center px-4 py-20">
-      <p className="font-display text-[clamp(2.2rem,8vw,6rem)] font-medium uppercase leading-tight tracking-wide text-bone">
-        {t.closing.map((line, i) => (
-          <m.span
-            key={line}
-            className={`block ${i === 2 ? "text-gold-hi" : ""}`}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 + i * 0.3 }}
-          >
-            {line}
-          </m.span>
-        ))}
-      </p>
       </div>
       <Footer />
     </section>

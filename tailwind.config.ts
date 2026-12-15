@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -39,7 +40,8 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  // phone: upright phones (see layout.tsx)
+  plugins: [plugin(({ addVariant }) => addVariant("phone", "html.phone &"))],
 };
 
 export default config;
