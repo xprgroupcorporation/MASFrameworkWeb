@@ -1,0 +1,36 @@
+import type { Metadata, Viewport } from "next";
+import { Cinzel, Chakra_Petch } from "next/font/google";
+import "./globals.css";
+
+const display = Cinzel({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
+const body = Chakra_Petch({
+  subsets: ["latin", "thai"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "MAS Framework | Modular Architecture Standard for Roblox",
+  description: "MAS keeps big Roblox games organized with Services and Modules. By XPR Studio.",
+};
+
+export const viewport: Viewport = { themeColor: "#050407", colorScheme: "dark" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning className="bg-ink font-body text-bone antialiased">
+        {/* A refresh starts at the top: no restored scroll, no leftover #section. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('js');history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){history.replaceState(history.state,'',location.pathname+location.search);scrollTo(0,0)}function r(){d.classList.add('fonts-ready')}function g(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.fonts?document.fonts.ready.then(r):r()})})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',g):g()})()",
+          }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}
