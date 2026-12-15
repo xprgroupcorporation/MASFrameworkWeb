@@ -281,7 +281,15 @@ function Scene({ p, narrow, picked, pick }: { p: MotionValue<number>; narrow: bo
 }
 
 /** Seconds for the whole shot. */
-const PLAY = 2.4;
+const PLAY = 1.9;
+
+/**
+ * Time to progress. The bullet keeps its original speed (0.86s to impact); everything after the
+ * hit, the burst and the sigil assembling, runs about 1.5x faster.
+ */
+const HIT_T = 0.864 / PLAY;
+const HIT_P = 0.36;
+const pace = (t: number) => (t <= HIT_T ? (t / HIT_T) * HIT_P : HIT_P + ((t - HIT_T) / (1 - HIT_T)) * (1 - HIT_P));
 
 /** Home. It waits for the first scroll, then the shot plays on its own. With reduced motion it is one still screen. */
 export function ShotHero() {
@@ -307,7 +315,7 @@ export function ShotHero() {
       const down = (e as CustomEvent<number>).detail === 1;
       if (down && p.get() === 0) {
         e.preventDefault();
-        run = animate(p, 1, { duration: PLAY, ease: "linear" });
+        run = animate(p, 1, { duration: PLAY, ease: pace });
       } else if (!down && p.get() > 0) {
         e.preventDefault();
         rewind();
@@ -318,7 +326,7 @@ export function ShotHero() {
       e.preventDefault();
       run = animate(p, 1, {
         duration: PLAY,
-        ease: "linear",
+        ease: pace,
         onComplete: () => {
           after = setTimeout(() => window.scrollTo({ top: document.getElementById("why")?.offsetTop ?? 0, behavior: "smooth" }), 600);
         },
@@ -382,13 +390,29 @@ export function ShotHero() {
                 <MasLogo alt="MAS Framework logo" />
               </div>
               <p className="asm asm-left font-body text-sm tracking-wider text-gold">{t.hero.label}</p>
-              <h1
-                id="hero-title"
-                className="asm asm-left mt-1 text-[clamp(2rem,9vw,4rem)] font-bold uppercase leading-none tracking-wide text-bone"
-                style={{ fontFamily: '"Times New Roman", Tinos, "Liberation Serif", serif' }}
-              >
-                MAS Framework
-              </h1>
+              <div className="w-fit lg:w-min">
+                <h1
+                  id="hero-title"
+                  className="asm asm-left mt-1 text-[clamp(2rem,9vw,4rem)] font-bold uppercase leading-none tracking-wide text-bone"
+                  style={{ fontFamily: '"Times New Roman", Tinos, "Liberation Serif", serif' }}
+                >
+                  MAS Framework
+                </h1>
+                {/* Spread to the width of the title, with a rule and a square at the end */}
+                <p
+                  aria-label="Modular Architecture Standard"
+                  className="asm asm-left mt-2 flex w-0 min-w-full justify-between whitespace-nowrap text-[clamp(0.9rem,4vw,1.5rem)] italic text-lilac/80"
+                  style={{ fontFamily: '"Times New Roman", Tinos, "Liberation Serif", serif' }}
+                >
+                  {Array.from("\u201CModular Architecture Standard\u201D").map((c, i) =>
+                    c === " " ? <span key={i} aria-hidden="true" className="w-[0.45em]" /> : <span key={i} aria-hidden="true">{c}</span>,
+                  )}
+                </p>
+                <div aria-hidden="true" className="asm asm-left mt-1.5 flex items-center">
+                  <span className="h-px flex-1 bg-gold/70" />
+                  <span className="-ml-px h-2 w-2 shrink-0 bg-gold" />
+                </div>
+              </div>
               <p className="asm asm-right mt-3 font-display text-lg text-lilac sm:text-2xl">{t.hero.line}</p>
               <p className="asm asm-up mt-2 max-w-md text-sm text-bone sm:text-lg">{t.hero.sub}</p>
               <div className="asm asm-up mt-5 flex flex-wrap gap-3">

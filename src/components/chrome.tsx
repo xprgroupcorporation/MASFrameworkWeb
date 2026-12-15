@@ -94,7 +94,7 @@ export function Footer({ home = "" }: { home?: string }) {
           ))}
           <li>
             <a href={links.xpr} className="inline-block py-1 text-gold transition-colors hover:text-gold-hi">
-              XPR Group
+              XPR Group Corporation
             </a>
           </li>
         </ul>

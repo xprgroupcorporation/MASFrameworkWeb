@@ -213,7 +213,7 @@ function StepArt({ i }: { i: number }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/mas/plugin.webp" alt="" loading="lazy" className="h-14 w-auto border border-line" />
+      <img src="/mas/plugin.webp" alt="MAS Tool Lite plugin window in Roblox Studio" loading="lazy" className="h-14 w-auto border border-line" />
       <span className="mt-2 border-2 border-violet bg-violet/20 px-2 py-1 font-mono text-[11px] text-bone">Package Framework (All Assets)</span>
       <p className="mt-2 border border-line bg-ink px-2 py-1 font-mono text-[11px] text-[#7ee08a]">MAS Server Setup Completed</p>
     </>
@@ -381,7 +381,7 @@ function Inside() {
                 <circle cx="100" cy="100" r="44" fill="#07060a" stroke="#f0d58a" strokeWidth="2" />
               </svg>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/mas-logo.webp" alt="" className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2" />
+              <img src="/assets/mas-logo.webp" alt="MAS Framework logo" className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2" />
             </m.div>
             <ul key={at} aria-live={held ? "polite" : "off"} className="flex min-h-[3.5rem] flex-wrap content-start phone:min-h-0 phone:flex-1 phone:content-center justify-center gap-1.5">
               {PARTS[at].parts.map((x, i) => (
@@ -408,12 +408,12 @@ function Research() {
       <div className="screen grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <Rise x={-70}>
           <p className="mb-2 font-body text-xs uppercase tracking-[0.35em] text-gold">{t.kick.research}</p>
-          <h2 id="research-title" className="font-display text-[clamp(1.5rem,2.4vw,2.2rem)] font-medium uppercase leading-tight tracking-wide text-bone">
+          <h2 id="research-title" className="font-display text-[clamp(1.5rem,2.4vw,2.2rem)] font-medium uppercase leading-tight tracking-wide text-bone phone:text-[1.35rem]">
             {t.research.title}
           </h2>
           <m.p
             aria-hidden="true"
-            className="font-display text-[clamp(5rem,11vw,10rem)] font-medium leading-none text-gold-hi [text-shadow:0_0_50px_rgba(212,175,90,0.45)]"
+            className="mt-5 font-display text-[clamp(4.25rem,9vw,8.5rem)] font-medium leading-[0.9] text-gold-hi phone:mt-4 phone:text-[3.75rem] [text-shadow:0_0_50px_rgba(212,175,90,0.45)]"
             initial={{ opacity: 0, scale: 2.2 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.35, ease: "easeIn" }}
@@ -421,7 +421,7 @@ function Research() {
             +2.2%
           </m.p>
           <p className="font-display text-2xl text-lilac">{t.research.short}<span className="sr-only"> +2.2%</span></p>
-          <p className="mt-2 max-w-md text-base text-bone/80">{t.research.note}</p>
+          <p className="mt-2 max-w-md text-base text-bone/80 phone:text-[0.95rem] phone:leading-snug">{t.research.summary}</p>
           <div className="mt-5">
             <Button href="/mas/research">{t.research.link}</Button>
           </div>
@@ -436,7 +436,7 @@ function Research() {
             ].map(([src, label], i) => (
               <figure key={src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={label} loading="lazy" className={`h-[20svh] phone:h-[12svh] w-full border object-cover ${i ? "border-violet" : "border-line"}`} />
+                <img src={src} alt={label} loading="lazy" className={`h-[20svh] phone:h-[9svh] w-full border object-cover ${i ? "border-violet" : "border-line"}`} />
                 <figcaption className="mt-1 font-body text-xs uppercase tracking-wider text-bone/80">{label}</figcaption>
               </figure>
             ))}
@@ -741,12 +741,12 @@ function Tools() {
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mas/plugin.webp" alt={t.tools.shotAlt} loading="lazy" className="h-auto w-full" />
+            <img src="/mas/plugin.webp" alt={t.tools.shotAlt} loading="lazy" className="h-auto w-full phone:mx-auto phone:max-h-[17svh] phone:w-auto" />
           </m.div>
         </div>
         <div className="grid gap-4">
           <Rise x={70} d={0.3}>
-            <article className="plate p-5">
+            <article className="plate p-4">
               <h3 className="font-display text-2xl text-bone">
                 MAS Tool Lite <span className="ml-2 font-body text-sm text-gold-hi">{t.tools.free}</span>
               </h3>
@@ -754,7 +754,7 @@ function Tools() {
             </article>
           </Rise>
           <Rise x={70} d={0.5}>
-            <article className="border border-dashed border-violet/60 p-5">
+            <article className="border border-dashed border-violet/60 p-4">
               <h3 className="font-display text-2xl text-bone">
                 MAS Tool+ <span className="ml-2 font-body text-sm text-violet">{t.tools.soon}</span>
               </h3>
@@ -821,14 +821,14 @@ function Resources() {
       <p className="mt-1 text-mute">{r.sub}</p>
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
         <Rise x={-70} d={0.2}>
-        <div className="relative aspect-video phone:aspect-[2/1] overflow-hidden border border-gold/60 shadow-[0_0_70px_rgba(168,92,255,0.35)]">
+        <div className="relative aspect-video phone:aspect-[2/1] overflow-hidden [container-type:inline-size] border border-gold/60 bg-ink shadow-[0_0_70px_rgba(168,92,255,0.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mas/forest.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+          <img src="/mas/forest.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/mas-logo.webp" alt="" className="w-[22%]" />
+            <img src="/assets/mas-logo.webp" alt="MAS Framework logo" className="w-[22%]" />
             <p className="font-display text-2xl uppercase tracking-wide text-bone sm:text-3xl">MAS Framework</p>
-            <p className="font-display text-sm uppercase tracking-[0.2em] text-gold-hi">{t.closing.join(" ")}</p>
+            <p className="whitespace-nowrap font-display [font-size:min(2.4cqw,0.95rem)] uppercase tracking-[0.05em] text-gold-hi">{t.closing.join(" ")}</p>
           </div>
         </div>
         </Rise>

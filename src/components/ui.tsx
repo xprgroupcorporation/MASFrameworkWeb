@@ -46,4 +46,4 @@ export function Button({
 
 /** Section title in the XPR style: Cinzel, uppercase. */
 export const h2 =
-  "font-display text-[clamp(1.9rem,3.6vw,3rem)] font-medium uppercase leading-[1.1] tracking-wide text-bone";
+  "font-display text-[clamp(1.9rem,3.6vw,3rem)] font-medium uppercase leading-[1.1] tracking-wide text-bone phone:text-[1.7rem]";

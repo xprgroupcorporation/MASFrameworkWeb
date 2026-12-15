@@ -38,6 +38,7 @@ function Body() {
       <p className="mt-2 font-display text-xl text-lilac">{t.research.verdict}</p>
       <p className="mt-3 text-bone/80">{r.question}</p>
       <p className="mt-2 text-sm text-gold">{t.research.note}</p>
+      <p className="mt-4 max-w-2xl border-l-2 border-gold pl-4 text-lg text-bone">{t.research.summary}</p>
 
       <h2 className={H2}>{r.resultsTitle}</h2>
       <div className="mt-3">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Chakra_Petch } from "next/font/google";
 import "./globals.css";
+import { DESCRIPTION, OG_IMAGE, SITE_NAME, SITE_URL, TITLE, jsonLd } from "@/lib/site";
 
 const display = Cinzel({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
 const body = Chakra_Petch({
@@ -11,8 +12,20 @@ const body = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
-  title: "MAS Framework | Modular Architecture Standard for Roblox",
-  description: "MAS keeps big Roblox games organized with Services and Modules. By XPR Studio.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = { themeColor: "#050407", colorScheme: "dark" };
@@ -21,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning className="bg-ink font-body text-bone antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* A refresh starts at the top: no restored scroll, no leftover #section. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
