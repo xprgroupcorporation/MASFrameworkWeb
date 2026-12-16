@@ -305,9 +305,7 @@ export function ShotHero() {
     const el = ref.current;
     if (reduced || !el) return;
     let run: ReturnType<typeof animate> | undefined;
-    let after: ReturnType<typeof setTimeout> | undefined;
     const rewind = () => {
-      clearTimeout(after);
       run?.stop();
       p.set(0);
     };
@@ -324,13 +322,8 @@ export function ShotHero() {
     const onStart = (e: MouseEvent) => {
       if (!(e.target as Element).closest('a[href="#why"]')) return;
       e.preventDefault();
-      run = animate(p, 1, {
-        duration: PLAY,
-        ease: pace,
-        onComplete: () => {
-          after = setTimeout(() => window.scrollTo({ top: document.getElementById("why")?.offsetTop ?? 0, behavior: "smooth" }), 600);
-        },
-      });
+      // Plays the shot and stays there. The reader scrolls on when they are ready.
+      run = animate(p, 1, { duration: PLAY, ease: pace });
     };
     el.addEventListener("click", onStart);
     // Once the slide is out of view, reset it so Home is there on the way back.
@@ -344,7 +337,6 @@ export function ShotHero() {
     el.addEventListener("shot", onShot);
     return () => {
       seen.disconnect();
-      clearTimeout(after);
       run?.stop();
       el.removeEventListener("click", onStart);
       el.removeEventListener("shot", onShot);
