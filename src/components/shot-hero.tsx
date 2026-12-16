@@ -2,7 +2,7 @@
 
 import { animate, easeInOut, m, useMotionValue, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { links, versions } from "@/content";
+import { links } from "@/content";
 import { FormulaSvg } from "./formula";
 import { MasLogo } from "./logo";
 import { useCaps, useLang } from "./providers";
@@ -362,9 +362,9 @@ export function ShotHero() {
   const textOpacity = useKeys(p, [0.04, 0.14], [1, 0]);
   const textEvents = useTransform(p, (v) => (v > 0.12 ? "hidden" : "visible"));
   // The scene starts beside the text, then takes the middle of the screen.
-  const left = useKeys(p, [0.04, 0.22], wide ? ["74%", "50%"] : ["50%", "50%"]);
-  const top = useKeys(p, [0.04, 0.22], wide ? ["50%", "46%"] : ["80%", "46%"]);
-  const width = useKeys(p, [0.04, 0.22], wide ? ["46%", "76%"] : ["96%", "100%"]);
+  const left = useKeys(p, [0.04, 0.22], ["50%", "50%"]);
+  const top = useKeys(p, [0.04, 0.22], wide ? ["55%", "46%"] : ["82%", "46%"]);
+  const width = useKeys(p, [0.04, 0.22], wide ? ["100%", "58%"] : ["96%", "100%"]);
   const c1 = useKeys(p, [0.08, 0.14, 0.3, 0.36], [0, 1, 1, 0]);
   const c2 = useKeys(p, [0.38, 0.44, 0.58, 0.64], [0, 1, 1, 0]);
   const c3 = useKeys(p, [0.68, 0.8], [0, 1]);
@@ -376,7 +376,6 @@ export function ShotHero() {
         <img src="/mas/forest.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/50" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
-        <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-2/3 bg-gradient-to-r from-ink/80 to-transparent lg:block" />
 
         {/* The XPR sigil behind Home */}
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(130vw,125vh)] -translate-x-1/2 -translate-y-1/2 opacity-30">
@@ -384,16 +383,16 @@ export function ShotHero() {
         </div>
 
         <m.div style={{ opacity: textOpacity, visibility: textEvents }} className="relative z-10 h-full">
-          <div className="screen hero-gate flex h-full flex-col justify-start !py-16 lg:justify-center phone:!pt-28">
-            <div className="max-w-xl">
-              <div id="hero-logo" className="relative mb-4 aspect-[651/553] w-16 sm:w-24 lg:mb-8 lg:w-28">
+          {/* First screen, kept to what it is, one question and one button */}
+          <div className="screen hero-gate flex h-full flex-col items-center justify-start text-center !pb-8 !pt-20 phone:!pt-28">
+            <div className="flex w-full max-w-xl flex-col items-center lg:my-auto">
+              <div id="hero-logo" className="relative mb-3 aspect-[651/553] w-14 sm:w-20">
                 <MasLogo alt="MAS Framework logo" />
               </div>
-              <p className="asm asm-left font-body text-sm tracking-wider text-gold">{t.hero.label}</p>
-              <div className="w-fit lg:w-min">
+              <div className="w-fit">
                 <h1
                   id="hero-title"
-                  className="asm asm-left mt-1 text-[clamp(2rem,9vw,4rem)] font-bold uppercase leading-none tracking-wide text-bone"
+                  className="asm asm-up text-[clamp(1.4rem,5vw,2.1rem)] font-bold uppercase leading-none tracking-wide text-bone"
                   style={{ fontFamily: '"Times New Roman", Tinos, "Liberation Serif", serif' }}
                 >
                   MAS Framework
@@ -401,34 +400,31 @@ export function ShotHero() {
                 {/* Spread to the width of the title, with a rule and a square at the end */}
                 <p
                   aria-label="Modular Architecture Standard"
-                  className="asm asm-left mt-2 flex w-0 min-w-full justify-between whitespace-nowrap text-[clamp(0.9rem,4vw,1.5rem)] italic text-lilac/80"
+                  className="asm asm-up mt-1.5 flex w-0 min-w-full justify-between whitespace-nowrap text-[clamp(0.55rem,2.1vw,0.85rem)] italic text-lilac/80"
                   style={{ fontFamily: '"Times New Roman", Tinos, "Liberation Serif", serif' }}
                 >
                   {Array.from("\u201CModular Architecture Standard\u201D").map((c, i) =>
                     c === " " ? <span key={i} aria-hidden="true" className="w-[0.45em]" /> : <span key={i} aria-hidden="true">{c}</span>,
                   )}
                 </p>
-                <div aria-hidden="true" className="asm asm-left mt-1.5 flex items-center">
+                <div aria-hidden="true" className="asm asm-up mt-1 flex items-center">
                   <span className="h-px flex-1 bg-gold/70" />
-                  <span className="-ml-px h-2 w-2 shrink-0 bg-gold" />
+                  <span className="-ml-px h-1.5 w-1.5 shrink-0 bg-gold" />
                 </div>
               </div>
-              <p className="asm asm-right mt-3 font-display text-lg text-lilac sm:text-2xl">{t.hero.line}</p>
-              <p className="asm asm-up mt-2 max-w-md text-sm text-bone sm:text-lg">{t.hero.sub}</p>
-              <div className="asm asm-up mt-5 flex flex-wrap gap-3">
-                <Button href="#why" variant="gold">
+              <p className="asm asm-up mt-6 text-balance font-display text-[clamp(1.9rem,6.5vw,3.4rem)] leading-[1.15] text-bone">{t.hero.line}</p>
+              <p className="asm asm-up mt-4 max-w-md text-balance text-sm text-bone/85 sm:text-lg">{t.hero.sub}</p>
+              <div className="asm asm-up mt-7 flex flex-wrap justify-center gap-3">
+                <Button href={links.releases} variant="gold">
                   {t.hero.start}
                 </Button>
-                <Button href={links.github}>{t.hero.release}</Button>
+                <Button href="#why">{t.hero.release}</Button>
               </div>
-              <p className="asm asm-up mt-3 font-mono text-xs text-bone/80">
-                Framework {versions.framework} · Plugin {versions.plugin}
-              </p>
             </div>
           </div>
         </m.div>
 
-        <m.div style={{ left, top, width }} className="pointer-events-none absolute max-w-[min(760px,105svh)]">
+        <m.div style={{ left, top, width }} className="pointer-events-none absolute max-w-[min(760px,105svh)] lg:max-w-[min(1500px,215svh)]">
           <div className="hero-gate -translate-x-1/2 -translate-y-1/2">
             <div className="asm asm-right">
               <Scene p={p} narrow={!wide} picked={picked} pick={pick} />
