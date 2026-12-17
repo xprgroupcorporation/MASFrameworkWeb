@@ -47,6 +47,7 @@ function Content() {
         <Built />
         <History />
         <Tools />
+        <Addons />
         <Resources />
       </main>
     </>
@@ -808,6 +809,44 @@ function Group({ title, children, d }: { title: string; children: React.ReactNod
       </h3>
       <div className="grid gap-3 sm:grid-cols-2 sm:[&>*:only-child]:col-span-2">{children}</div>
     </Rise>
+  );
+}
+
+/** Optional add-ons: separate downloads, none released yet, so no buttons. */
+function Addons() {
+  const { t } = useLang();
+  const a = t.addons;
+  return (
+    <section data-art="forest" id="addons" aria-labelledby="addons-title" className="screen">
+      <Head id="addons-title" kick={t.kick.addons} title={a.title} />
+      <p className="mt-2 text-bone/80">{a.sub}</p>
+      <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        {a.items.map((item, i) => (
+          <m.li
+            key={item.id}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ amount: 0.2 }}
+            transition={{ delay: 0.1 + i * 0.06, duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <div className="group flex h-full flex-col border border-line bg-gradient-to-br from-violet/15 via-panel to-panel p-3 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-gold/70 phone:p-3">
+              <span aria-hidden="true" className="relative mx-auto flex h-[clamp(3.25rem,8.5svh,8rem)] w-full items-center justify-center phone:h-[clamp(2.5rem,5.2svh,4.75rem)]">
+                <span className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(168_92_255/0.32),transparent)] transition-opacity duration-300 lg:opacity-70 lg:group-hover:opacity-100" />
+                <span className="absolute bottom-0 h-[14%] w-3/5 rounded-[100%] bg-black/55 blur-[5px]" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/mas/addons/${item.id}.webp`} alt="" loading="lazy" className="relative h-full w-auto object-contain brightness-110 drop-shadow-[0_0_6px_rgb(216_191_255/0.35)] transition-transform duration-300 group-hover:scale-110" />
+              </span>
+              <h3 className="mt-1 break-words font-display text-lg leading-tight text-bone phone:mt-1 phone:text-base">{item.name}</h3>
+              <p className="mt-1 text-sm leading-snug text-mute phone:text-xs">{item.text}</p>
+            </div>
+          </m.li>
+        ))}
+      </ul>
+      <p className="mt-5 flex items-center gap-3 text-sm text-gold-hi phone:mt-4 phone:text-xs">
+        <span aria-hidden="true" className="h-2 w-2 shrink-0 rotate-45 bg-gold" />
+        {a.note}
+      </p>
+    </section>
   );
 }
 

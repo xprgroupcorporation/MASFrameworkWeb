@@ -37,7 +37,7 @@ const en = {
   newTab: "opens in a new tab",
   back: "Back to MAS",
   levels: ["Modular", "Scalable", "MAS"],
-  nav: ["Home", "For you", "Inside", "Start", "Research", "Games", "Versions", "Tools", "Links"],
+  nav: ["Home", "For you", "Inside", "Start", "Research", "Games", "Versions", "Tools", "Add-ons", "Links"],
   hero: {
     label: "Free Roblox framework",
     line: "Got a game idea? Skip the setup.",
@@ -46,7 +46,7 @@ const en = {
     release: "See how it works",
     shot: "AOT: New Hope V3, built on MAS",
   },
-  kick: { why: "Who", start: "How", inside: "What you get", research: "Tested", built: "Proof", history: "Our path", tools: "Plugin", resources: "More" },
+  kick: { why: "Who", start: "How", inside: "What you get", research: "Tested", built: "Proof", history: "Our path", tools: "Plugin", addons: "Optional · Work in progress", resources: "More" },
   why: {
     title: "Who's it for?",
     people: [
@@ -97,9 +97,9 @@ const en = {
       { name: "Modular", text: "Clean structure", more: "Each system is its own module. Change one, keep the rest." },
       { name: "Services", text: "Basics built in", more: "Saves, spawns, zones and networking (server to player messages) come ready." },
       { name: "Multi-place", text: "Update once", more: "Many places, one codebase. Update it once." },
-      { name: "Add-ons", text: "Plug in more", more: "Plug in extras, like ProjectileService (in testing)." },
+      { name: "Add-ons", text: "Plug in more", more: "Optional extras like ProjectileService, as separate downloads (in development)." },
     ],
-    tag: "add-on · in testing",
+    tag: "add-on · in development",
     captions: ["Pull the trigger.", "Boom. The setup is done.", "Build with MAS."],
   },
   code: ["Fire", "Fly", "Hit"],
@@ -150,6 +150,21 @@ const en = {
     join: "Get launch news",
     shotAlt: "MAS Framework Tool Lite, the Studio plugin",
   },
+  addons: {
+    title: "Add a whole system",
+    sub: "Separate downloads. MAS works fine without any of them.",
+    note: "In development. Screenshots and downloads will come later.",
+    items: [
+      { id: "simulator", name: "SimulatorKit", text: "Taps, upgrades, worlds, rebirths, daily rewards, offline earnings." },
+      { id: "tycoon", name: "TycoonKit", text: "Plots, droppers, conveyors, upgraders, buy buttons." },
+      { id: "pet", name: "PetKit", text: "Eggs with odds, inventory, pets that follow you and boost income." },
+      { id: "farm", name: "FarmKit", text: "Seeds, growing, harvesting, selling." },
+      { id: "hangout", name: "HangoutKit", text: "Claimable houses, roles, teleport menu." },
+      { id: "rpg", name: "RPGKit", text: "Mobs, melee, XP, levels, gold." },
+      { id: "fps", name: "FPSKit", text: "Guns, ammo, reload, aim, hitmarkers, kill feed, teams." },
+      { id: "projectile", name: "ProjectileService", text: "Bullets, hit detection, damage falloff, explosions." },
+    ],
+  },
   resources: { title: "Join MAS.", sub: "Read it, try it, talk to us.", join: "Join us", learn: "Learn", official: "Official", handbook: "Handbook", research: "Research" },
   closing: ["Build modular.", "Build scalable.", "Build with MAS."],
   footer: { note: "Early startup from Thailand" },
@@ -166,7 +181,7 @@ const th: Copy = {
   newTab: "เปิดในแท็บใหม่",
   back: "กลับไปหน้า MAS",
   levels: ["แยกส่วน", "ขยายได้", "MAS"],
-  nav: ["หน้าแรก", "เหมาะกับใคร", "มีอะไร", "เริ่ม", "งานวิจัย", "เกม", "เวอร์ชัน", "เครื่องมือ", "ลิงก์"],
+  nav: ["หน้าแรก", "เหมาะกับใคร", "มีอะไร", "เริ่ม", "งานวิจัย", "เกม", "เวอร์ชัน", "เครื่องมือ", "ส่วนเสริม", "ลิงก์"],
   hero: {
     label: "เฟรมเวิร์ก Roblox ใช้ฟรี",
     line: "มีไอเดียเกม? ข้ามงานตั้งระบบไปเลย",
@@ -175,7 +190,7 @@ const th: Copy = {
     release: "ดูว่าทำอะไรได้",
     shot: "AOT: New Hope V3 สร้างบน MAS",
   },
-  kick: { why: "สำหรับใคร", start: "วิธีเริ่ม", inside: "สิ่งที่ได้", research: "ทดลองแล้ว", built: "ของจริง", history: "ที่ผ่านมา", tools: "ปลั๊กอิน", resources: "เพิ่มเติม" },
+  kick: { why: "สำหรับใคร", start: "วิธีเริ่ม", inside: "สิ่งที่ได้", research: "ทดลองแล้ว", built: "ของจริง", history: "ที่ผ่านมา", tools: "ปลั๊กอิน", addons: "ไม่บังคับ · กำลังทำ", resources: "เพิ่มเติม" },
   why: {
     title: "เหมาะกับใคร?",
     people: [
@@ -226,9 +241,9 @@ const th: Copy = {
       { name: "Modular", text: "โครงสร้างชัด", more: "แต่ละระบบแยกเป็น module แก้อันเดียว อันอื่นไม่พัง" },
       { name: "Services", text: "ระบบพื้นฐานครบ", more: "เซฟ จุดเกิด โซน และ networking มีมาให้แล้ว" },
       { name: "Multi-place", text: "อัปเดตจุดเดียว", more: "หลาย place โค้ดชุดเดียว อัปเดตครั้งเดียว" },
-      { name: "Add-ons", text: "เสริมได้ตามใจ", more: "เสริมฟีเจอร์ได้ เช่น ProjectileService (กำลังทดสอบ)" },
+      { name: "Add-ons", text: "เสริมได้ตามใจ", more: "ฟีเจอร์เสริม เช่น ProjectileService ดาวน์โหลดแยก (กำลังพัฒนา)" },
     ],
-    tag: "ส่วนเสริม · กำลังทดสอบ",
+    tag: "ส่วนเสริม · กำลังพัฒนา",
     captions: ["เหนี่ยวไก", "ตูม! ตั้งระบบเสร็จ", "สร้างด้วย MAS"],
   },
   code: ["ยิง", "พุ่ง", "โดน"],
@@ -279,6 +294,21 @@ const th: Copy = {
     join: "รอข่าวเปิดตัว",
     shotAlt: "MAS Framework Tool Lite ปลั๊กอินสำหรับ Studio",
   },
+  addons: {
+    title: "เสริมได้ทั้งระบบ",
+    sub: "ดาวน์โหลดแยก ไม่ใช้สักตัว MAS ก็ทำงานได้ปกติ",
+    note: "กำลังพัฒนาอยู่ รูปและลิงก์ดาวน์โหลดจะตามมาทีหลัง",
+    items: [
+      { id: "simulator", name: "SimulatorKit", text: "กดเก็บแต้ม อัปเกรด โลกใหม่ rebirth รางวัลรายวัน รายได้ตอนออฟไลน์" },
+      { id: "tycoon", name: "TycoonKit", text: "แปลงที่ดิน dropper สายพาน upgrader ปุ่มซื้อ" },
+      { id: "pet", name: "PetKit", text: "ไข่สุ่มตามเรท กระเป๋า สัตว์เลี้ยงเดินตามและเพิ่มรายได้" },
+      { id: "farm", name: "FarmKit", text: "เมล็ด ปลูก เก็บเกี่ยว ขาย" },
+      { id: "hangout", name: "HangoutKit", text: "บ้านให้จอง บทบาท เมนูวาร์ป" },
+      { id: "rpg", name: "RPGKit", text: "ม็อบ โจมตีระยะใกล้ XP เลเวล ทอง" },
+      { id: "fps", name: "FPSKit", text: "ปืน กระสุน รีโหลด เล็ง hitmarker kill feed แบ่งทีม" },
+      { id: "projectile", name: "ProjectileService", text: "กระสุน ตรวจการโดน ดาเมจลดตามระยะ ระเบิด" },
+    ],
+  },
   resources: { title: "มาใช้ MAS กัน", sub: "อ่าน ลอง แล้วคุยกับเรา", join: "เข้าร่วม", learn: "เรียนรู้", official: "ทางการ", handbook: "คู่มือ", research: "งานวิจัย" },
   closing: ["สร้างเป็นโมดูล", "ต่อยอดง่าย", "สร้างด้วย MAS"],
   footer: { note: "สตาร์ตอัปช่วงเริ่มต้นจากประเทศไทย" },
@@ -286,4 +316,4 @@ const th: Copy = {
 
 export const copy = { en, th };
 export type Lang = keyof typeof copy;
-export const sections = ["top", "why", "inside", "start", "research", "built", "history", "tools", "resources"] as const;
+export const sections = ["top", "why", "inside", "start", "research", "built", "history", "tools", "addons", "resources"] as const;

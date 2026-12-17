@@ -16,11 +16,12 @@ const AT: Record<string, [number, number, number, number, number]> = {
   built: [4, 6, 0.78, 360, 0.34],
   history: [30, 2, 0.85, 450, 0.36],
   tools: [-26, 4, 0.95, 540, 0.36],
+  addons: [26, 0, 0.9, 585, 0.3],
   resources: [-22, 4, 0.95, 630, 0.46],
 };
 
 /** Each slide has its own design; the sigil changes shape in flight. */
-const DESIGN: Record<string, number> = { top: 0, why: 0, inside: 1, start: 2, research: 3, built: 4, history: 5, tools: 6, resources: 7 };
+const DESIGN: Record<string, number> = { top: 0, why: 0, inside: 1, start: 2, research: 3, built: 4, history: 5, tools: 6, addons: 1, resources: 7 };
 const SHAPES = [Hud, Steps, Dial, Twin, Orrery, Cog, Star];
 const PARTS = ["rim", "axes", "outer", "mid", "inner", "lotus"] as const;
 

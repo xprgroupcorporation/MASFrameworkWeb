@@ -196,6 +196,26 @@ function Callout({ p, i, at, narrow }: { p: MotionValue<number>; i: number; at: 
   );
 }
 
+/** An XPR sigil laid flat under a model, with a glow behind it, so the model stands out from the forest. */
+function Spot({ x, tone }: { x: number; tone: "gold" | "violet" }) {
+  const c = tone === "gold" ? GOLD_HI : VIOLET;
+  return (
+    <g aria-hidden="true" fill="none">
+      <ellipse cx={x} cy="255" rx="175" ry="215" fill={`url(#glow-${tone})`} />
+      <g transform={`translate(${x} 384) scale(0.72)`} stroke={c}>
+        <ellipse rx="146" ry="39" strokeOpacity="0.55" strokeWidth="6" strokeDasharray="1.5 11" />
+        <ellipse rx="128" ry="34" strokeOpacity="0.85" strokeWidth="1.5" />
+        <path d="M-128 0L0 -34L128 0L0 34Z" strokeOpacity="0.55" />
+        <ellipse rx="92" ry="24" strokeOpacity="0.7" strokeDasharray="30 14" />
+        <ellipse rx="70" ry="13" fill="#000" fillOpacity="0.5" stroke="none" />
+        {[[-128, 0], [128, 0], [0, 34]].map(([dx, dy]) => (
+          <path key={`${dx}${dy}`} d={`M${dx} ${dy - 7}l8 7-8 7-8-7Z`} fill={c} stroke="none" />
+        ))}
+      </g>
+    </g>
+  );
+}
+
 /** The game scene. `p` runs from 0 (aiming) to 1 (everything assembled). */
 function Scene({ p, narrow, picked, pick }: { p: MotionValue<number>; narrow: boolean; picked: number; pick: (i: number) => void }) {
   const { t } = useLang();
@@ -214,10 +234,20 @@ function Scene({ p, narrow, picked, pick }: { p: MotionValue<number>; narrow: bo
 
   return (
     <svg viewBox="0 0 800 500" className="h-auto w-full overflow-visible" role="group" aria-label={t.shot.alt}>
+      <defs>
+        {([["violet", VIOLET], ["gold", GOLD]] as const).map(([k, c]) => (
+          <radialGradient key={k} id={`glow-${k}`}>
+            <stop offset="0" stopColor={c} stopOpacity="0.38" />
+            <stop offset="1" stopColor={c} stopOpacity="0" />
+          </radialGradient>
+        ))}
+      </defs>
+
       {/* The shooter: a real Roblox rig, photographed in Studio */}
       <m.g style={{ opacity: fade }}>
+        <Spot x={146} tone="violet" />
         <m.g style={{ x: recoil }}>
-          <image href="/mas/shooter.webp" x="70" y="130" width="152" height="260" />
+          <image href="/mas/shooter.webp" x="70" y="130" width="152" height="260" style={{ filter: `brightness(1.18) contrast(1.08) drop-shadow(0 0 7px ${VIOLET})` }} />
         </m.g>
       </m.g>
 
@@ -247,7 +277,8 @@ function Scene({ p, narrow, picked, pick }: { p: MotionValue<number>; narrow: bo
 
       {/* Target, from the Roblox Creator Store */}
       <m.g style={{ opacity: target }}>
-        <image href="/mas/target.webp" x="596" y="130" width="128" height="260" />
+        <Spot x={660} tone="gold" />
+        <image href="/mas/target.webp" x="596" y="130" width="128" height="260" style={{ filter: `brightness(1.12) drop-shadow(0 0 7px ${GOLD})` }} />
       </m.g>
 
       {/* Impact */}
@@ -355,8 +386,8 @@ export function ShotHero() {
   const textEvents = useTransform(p, (v) => (v > 0.12 ? "hidden" : "visible"));
   // The scene starts beside the text, then takes the middle of the screen.
   const left = useKeys(p, [0.04, 0.22], ["50%", "50%"]);
-  const top = useKeys(p, [0.04, 0.22], wide ? ["55%", "46%"] : ["82%", "46%"]);
-  const width = useKeys(p, [0.04, 0.22], wide ? ["100%", "58%"] : ["96%", "100%"]);
+  const top = useKeys(p, [0.04, 0.22], wide ? ["55%", "46%"] : ["79%", "46%"]);
+  const width = useKeys(p, [0.04, 0.22], wide ? ["100%", "58%"] : ["116%", "100%"]);
   const c1 = useKeys(p, [0.08, 0.14, 0.3, 0.36], [0, 1, 1, 0]);
   const c2 = useKeys(p, [0.38, 0.44, 0.58, 0.64], [0, 1, 1, 0]);
   const c3 = useKeys(p, [0.68, 0.8], [0, 1]);
@@ -366,11 +397,11 @@ export function ShotHero() {
       <div className="relative isolate h-[100svh] min-h-[36rem] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/mas/forest.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/50" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/70 [background-image:radial-gradient(ellipse_at_50%_42%,rgb(124_58_237/0.22),transparent_62%)]" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
 
         {/* The XPR sigil behind Home */}
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(130vw,125vh)] -translate-x-1/2 -translate-y-1/2 opacity-30">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(130vw,125vh)] -translate-x-1/2 -translate-y-1/2 opacity-50">
           <FormulaSvg className="h-auto w-full" prefix="home" logo={false} />
         </div>
 
