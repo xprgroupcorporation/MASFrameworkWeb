@@ -10,7 +10,7 @@ import { Deck } from "./deck";
 import { Intro } from "./intro";
 import { SlideSigil } from "./slide-sigil";
 import { Providers, useCaps, useLang } from "./providers";
-import { ResearchChart } from "./research-chart";
+import { ObbyBars, ObbyTable } from "./research-bits";
 import { ShotHero } from "./shot-hero";
 import { Button, h2 } from "./ui";
 
@@ -275,7 +275,7 @@ const PARTS = [
   { img: "/mas/items/zone.webp", parts: ["ZoneService", "SafeZone", "SoundZone", "DynamicTime", "Rain"] },
   { img: "/mas/items/online.webp", parts: ["ServerAPI", "ClientAPI", "SharedLoop", "Keybinds", "UIHandler"] },
   { img: "/mas/items/lobby.webp", parts: ["MapType", "MAS_Loader", "Sync Start / End"] },
-  { img: "/mas/items/dev.webp", parts: ["Install", "Health check", "Tags"] },
+  { img: "/mas/items/dev.webp", parts: ["Install", "Health check", "Tags", "AI skill"] },
   { img: "/mas/items/idea.webp", parts: ["PathService", "CamShake", "CollisionGroups", "SunFlare"] },
 ];
 
@@ -419,28 +419,18 @@ function Research() {
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.35, ease: "easeIn" }}
           >
-            +2.2%
+            {t.research.big}
           </m.p>
-          <p className="font-display text-2xl text-lilac">{t.research.short}<span className="sr-only"> +2.2%</span></p>
-          <p className="mt-2 max-w-md text-base text-bone/80 phone:text-[0.95rem] phone:leading-snug">{t.research.summary}</p>
+          <p className="font-display text-xl text-lilac phone:text-base">{t.research.short}<span className="sr-only"> {t.research.big}</span></p>
           <div className="mt-5">
             <Button href="/mas/research">{t.research.link}</Button>
           </div>
         </Rise>
         <Rise x={70} d={0.2}>
-          <ResearchChart />
-          {/* The two games from the experiment */}
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            {[
-              ["/mas/without-mas.webp", t.paper.without],
-              ["/mas/with-mas.webp", t.paper.with],
-            ].map(([src, label], i) => (
-              <figure key={src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={label} loading="lazy" className={`h-[20svh] phone:h-[9svh] w-full border object-cover ${i ? "border-violet" : "border-line"}`} />
-                <figcaption className="mt-1 font-body text-xs uppercase tracking-wider text-bone/80">{label}</figcaption>
-              </figure>
-            ))}
+          <p className="mb-2 text-sm text-gold">{t.research.cap}</p>
+          <ObbyBars />
+          <div className="mt-4">
+            <ObbyTable />
           </div>
         </Rise>
       </div>
@@ -858,9 +848,9 @@ function Resources() {
       <div className="screen w-full flex-1 !pb-4 phone:!pt-24">
       <Head id="resources-title" kick={t.kick.resources} title={r.title} />
       <p className="mt-1 text-mute">{r.sub}</p>
-      <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
+      <div className="mt-6 grid items-center gap-8 phone:mt-3 phone:gap-4 lg:grid-cols-[1.1fr_1fr]">
         <Rise x={-70} d={0.2}>
-        <div className="relative aspect-video phone:aspect-[2/1] overflow-hidden [container-type:inline-size] border border-gold/60 bg-ink shadow-[0_0_70px_rgba(168,92,255,0.35)]">
+        <div className="relative aspect-video phone:aspect-[5/2] overflow-hidden [container-type:inline-size] border border-gold/60 bg-ink shadow-[0_0_70px_rgba(168,92,255,0.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/mas/forest.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">

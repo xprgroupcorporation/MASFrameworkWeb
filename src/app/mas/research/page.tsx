@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/site";
 import { ResearchPage } from "@/components/research-page";
 
-const title = "Does MAS cost more AI tokens? | MAS Framework";
-const description = "One game built twice, on MAS and from scratch, with the same AI model and prompts. MAS cost about 2.2% more tokens in total. Early data, not proof.";
+const title = "Does MAS save AI tokens? | MAS Framework";
+const description = "Same Roblox game, same assets, same model. MAS + skill used 15% fewer tokens, 37% fewer model calls and 35% fewer lines than building from zero.";
 
 export const metadata: Metadata = {
   title,
