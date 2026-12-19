@@ -28,7 +28,7 @@ export function ResearchPage() {
 }
 
 /** Result screenshots. A pair shows only once both files exist in public/mas/research. Set `ready` when the MAS one is added. */
-const SHOTS = [{ zero: "/mas/research/obby_from_zero_play.jpg", mas: "/mas/research/obby_mas_play.jpg", ready: false }];
+const SHOTS = [{ zero: "/mas/research/obby_from_zero_play.jpg", mas: "/mas/research/obby_mas_play.jpg", ready: true }];
 
 const H2 = "mt-10 font-display text-xl font-medium uppercase tracking-wide text-gold-hi";
 
