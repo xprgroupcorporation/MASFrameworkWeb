@@ -1,0 +1,30 @@
+# MAS Framework
+
+> MAS Framework (Modular Architecture Standard) is a free, modular starter framework and Studio plugin for Roblox games, made by XPR Studio. Saving, spawning, zones and networking are already built, so developers start on their own game.
+
+Site: https://masframework.xprgroupcorporation.workers.dev/
+Current version: v2.1.0 (Studio plugin MAS Tool Lite v0.9.0L). The next version, v2.2.0 (health and character stats), is listed as coming soon.
+
+## Who it is for
+- People with a Roblox game idea who want characters, saving, camera and UI already built.
+- Developers who use AI to code: it ships with an AI skill that tells the AI where code goes.
+- Developers who want small swappable parts (components and classes), a Studio plugin, and no Rojo or npm.
+- The framework is free and games made with it can earn money. Selling MAS itself is not allowed.
+
+## Setup
+1. Download the framework (.rbxm) and the plugin (.rbxmx) from GitHub Releases.
+2. Put the .rbxmx in the Studio Plugins folder and restart Studio.
+3. Drag the .rbxm into your place. It lands in Workspace.
+4. Open MAS Tool Lite, press Package Framework, then Play.
+
+## Add-ons (in development, separate downloads, MAS works without them)
+SimulatorKit, TycoonKit, PetKit, FarmKit, HangoutKit, RPGKit, FPSKit, ProjectileService.
+
+## Research
+In one test (Sky Obby, one run), MAS with its AI skill used about 15% fewer tokens than building from zero. The site calls this early data, not proof. Details: https://masframework.xprgroupcorporation.workers.dev/mas/research
+
+## Links
+- GitHub: https://github.com/xprgroupcorporation/MASFramework
+- Latest release: https://github.com/xprgroupcorporation/MASFramework/releases/latest
+- Discord: https://discord.gg/YqbkxwRKgW
+- Handbook: https://canva.link/y5f98pi02r9isz0

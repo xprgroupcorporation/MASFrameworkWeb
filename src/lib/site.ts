@@ -23,6 +23,7 @@ export const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   codeRepository: "https://github.com/xprgroupcorporation/MASFramework",
   sameAs: ["https://github.com/xprgroupcorporation/MASFramework"],
+  author: { "@type": "Organization", name: "XPR Studio", url: "https://xpr.xprgroupcorporation.workers.dev" },
   publisher: {
     "@type": "Organization",
     name: "XPR Group Corporation",
